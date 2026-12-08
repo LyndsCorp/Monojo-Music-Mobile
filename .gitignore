@@ -1,0 +1,49 @@
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Gradle
+.gradle/
+build/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+local.properties
+
+# Kotlin
+.kotlin/
+
+# Android build outputs
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+bin/
+gen/
+release/
+app/release/
+app/debug/
+captures/
+
+# Native
+.externalNativeBuild/
+.cxx/
+
+# Logs y temporales
+*.log
+*.hprof
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+
+# Keystores y secretos
+*.jks
+*.keystore
+.env
+
+# Opcional: si NO quieres versionar la configuración de Firebase
+# app/google-services.json
