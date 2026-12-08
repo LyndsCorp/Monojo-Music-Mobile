@@ -13,11 +13,11 @@ plugins {
 }
 
 android {
-    namespace = "com.lyndscorp.monomusic"
+    namespace = "com.lyndscorp.monojomusic"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.lyndscorp.monomusic"
+        applicationId = "com.lyndscorp.monojomusic"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
