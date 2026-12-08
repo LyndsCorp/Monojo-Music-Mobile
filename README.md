@@ -102,7 +102,7 @@ También puedes copiar ese APK al móvil e instalarlo manualmente. Para generar 
 ## Estructura
 
 ```text
-app/src/main/java/com/lyndscorp/monomusic/
+app/src/main/java/com/lyndscorp/monojomusic/
 ├── MainActivity.kt                 # Interfaz Compose y conexión al reproductor
 ├── data/
 │   ├── MusicDatabase.kt            # SQLite: canciones y playlists

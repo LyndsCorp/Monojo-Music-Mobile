@@ -1,4 +1,4 @@
-package com.lyndscorp.monomusic.model
+package com.lyndscorp.monojomusic.model
 
 data class Track(
     val id: Long,

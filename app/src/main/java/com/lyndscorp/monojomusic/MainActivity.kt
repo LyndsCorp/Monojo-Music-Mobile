@@ -1,4 +1,4 @@
-package com.lyndscorp.monomusic
+package com.lyndscorp.monojomusic
 
 import android.content.ComponentName
 import android.content.Intent
@@ -120,11 +120,11 @@ import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
-import com.lyndscorp.monomusic.data.ImportResult
-import com.lyndscorp.monomusic.data.MusicRepository
-import com.lyndscorp.monomusic.model.Playlist
-import com.lyndscorp.monomusic.model.Track
-import com.lyndscorp.monomusic.playback.PlaybackService
+import com.lyndscorp.monojomusic.data.ImportResult
+import com.lyndscorp.monojomusic.data.MusicRepository
+import com.lyndscorp.monojomusic.model.Playlist
+import com.lyndscorp.monojomusic.model.Track
+import com.lyndscorp.monojomusic.playback.PlaybackService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

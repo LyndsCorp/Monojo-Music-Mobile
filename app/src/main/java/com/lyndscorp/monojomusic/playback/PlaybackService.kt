@@ -1,4 +1,4 @@
-package com.lyndscorp.monomusic.playback
+package com.lyndscorp.monojomusic.playback
 
 import android.content.Context
 import android.media.AudioDeviceCallback
@@ -14,7 +14,7 @@ import androidx.media3.session.DefaultMediaNotificationProvider
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import androidx.media3.common.util.UnstableApi
-import com.lyndscorp.monomusic.R
+import com.lyndscorp.monojomusic.R
 
 /**
  * El reproductor vive en este servicio, no en la Activity. Así continúa funcionando

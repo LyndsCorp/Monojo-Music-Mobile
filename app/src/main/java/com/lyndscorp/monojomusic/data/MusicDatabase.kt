@@ -1,11 +1,11 @@
-package com.lyndscorp.monomusic.data
+package com.lyndscorp.monojomusic.data
 
 import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
-import com.lyndscorp.monomusic.model.Playlist
-import com.lyndscorp.monomusic.model.Track
+import com.lyndscorp.monojomusic.model.Playlist
+import com.lyndscorp.monojomusic.model.Track
 
 class MusicDatabase(context: Context) :
     SQLiteOpenHelper(context.applicationContext, DATABASE_NAME, null, DATABASE_VERSION) {

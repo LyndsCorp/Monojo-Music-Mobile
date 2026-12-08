@@ -1,12 +1,12 @@
-package com.lyndscorp.monomusic.data
+package com.lyndscorp.monojomusic.data
 
 import android.content.ContentResolver
 import android.content.Context
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.provider.OpenableColumns
-import com.lyndscorp.monomusic.model.Playlist
-import com.lyndscorp.monomusic.model.Track
+import com.lyndscorp.monojomusic.model.Playlist
+import com.lyndscorp.monojomusic.model.Track
 import java.io.File
 import java.util.UUID
 
