@@ -137,6 +137,9 @@ class MainActivity : ComponentActivity() {
     private lateinit var repository: MusicRepository
     private var controllerFuture: com.google.common.util.concurrent.ListenableFuture<MediaController>? = null
     private val progressHandler = Handler(Looper.getMainLooper())
+    private val notificationArtworkData: ByteArray by lazy(LazyThreadSafetyMode.NONE) {
+        resources.openRawResource(R.drawable.monojo_music_notification_logo).use { it.readBytes() }
+    }
 
     var controller by mutableStateOf<MediaController?>(null)
         private set
@@ -339,6 +342,7 @@ class MainActivity : ComponentActivity() {
                 .setTitle(track.title)
                 .setArtist(track.artist)
                 .setAlbumTitle(track.album)
+                .setArtworkData(notificationArtworkData, null)
                 .build()
             MediaItem.Builder()
                 .setMediaId(track.id.toString())

@@ -16,7 +16,7 @@ Reproductor de música **offline**, nativo y configurable para Android. Proyecto
 
 ## Icono de la aplicación
 
-El archivo fuente del icono se coloca en `app/icon.png`. Gradle genera los recursos de launcher a partir de ese archivo. El fondo del icono de Android es blanco (`#FFFFFF`); el color amarillo Monojo Music (`#F7D819`) se mantiene como acento predeterminado dentro de la interfaz.
+El archivo fuente del icono se coloca en `app/icon.png`. Gradle genera los recursos de launcher a partir de ese archivo. El mismo logo se utiliza en la notificación multimedia (carátula y pequeño icono monocromático). El fondo del icono de Android es blanco (`#FFFFFF`); el color amarillo Monojo Music (`#F7D819`) se mantiene como acento predeterminado dentro de la interfaz.
 
 ## Tecnología de audio
 

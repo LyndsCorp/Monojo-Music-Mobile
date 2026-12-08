@@ -10,13 +10,17 @@ import android.os.Looper
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.session.DefaultMediaNotificationProvider
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
+import androidx.media3.common.util.UnstableApi
+import com.lyndscorp.monomusic.R
 
 /**
  * El reproductor vive en este servicio, no en la Activity. Así continúa funcionando
  * al bloquear el móvil, cambiar de aplicación o cerrar la pantalla principal.
  */
+@OptIn(UnstableApi::class)
 class PlaybackService : MediaSessionService() {
     private lateinit var player: ExoPlayer
     private lateinit var mediaSession: MediaSession
@@ -26,6 +30,10 @@ class PlaybackService : MediaSessionService() {
 
     override fun onCreate() {
         super.onCreate()
+
+        val notificationProvider = DefaultMediaNotificationProvider.Builder(this).build()
+        notificationProvider.setSmallIcon(R.drawable.media3_notification_small_icon)
+        setMediaNotificationProvider(notificationProvider)
 
         val attributes = AudioAttributes.Builder()
             .setUsage(C.USAGE_MEDIA)

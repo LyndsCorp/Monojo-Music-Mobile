@@ -1,3 +1,4 @@
+import kotlin.math.abs
 import java.awt.AlphaComposite
 import java.awt.Color as AwtColor
 import java.awt.Font
@@ -137,6 +138,62 @@ val generateLauncherIcons = tasks.register("generateLauncherIcons") {
             "png",
             foregroundDirectory.resolve("ic_launcher_foreground.png")
         )
+
+        // El mismo icono de app también se usa como carátula de la notificación multimedia.
+        val notificationArtwork = renderIcon(512, adaptiveForeground = false)
+        ImageIO.write(
+            notificationArtwork,
+            "png",
+            foregroundDirectory.resolve("monojo_music_notification_logo.png")
+        )
+
+        // MediaStyle exige que el icono pequeño sea monocromático y tenga transparencia.
+        // Convertimos el arte del logo a blanco conservando el canal alfa. Si el PNG tiene
+        // un fondo plano en las esquinas, lo eliminamos para evitar un cuadrado sólido.
+        val smallSource = sourceImage ?: renderIcon(96, adaptiveForeground = true)
+        val smallIcon = BufferedImage(96, 96, BufferedImage.TYPE_INT_ARGB)
+        val smallGraphics = smallIcon.createGraphics()
+        smallGraphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC)
+        val scale = minOf(88.0 / smallSource.width, 88.0 / smallSource.height)
+        val drawWidth = (smallSource.width * scale).toInt().coerceAtLeast(1)
+        val drawHeight = (smallSource.height * scale).toInt().coerceAtLeast(1)
+        smallGraphics.drawImage(smallSource, (96 - drawWidth) / 2, (96 - drawHeight) / 2, drawWidth, drawHeight, null)
+        smallGraphics.dispose()
+        val corner = smallSource.getRGB(0, 0)
+        val cornerAlpha = (corner ushr 24) and 0xFF
+        val cornerRed = (corner ushr 16) and 0xFF
+        val cornerGreen = (corner ushr 8) and 0xFF
+        val cornerBlue = corner and 0xFF
+        val cornersShareBackground = sourceImage != null && cornerAlpha > 220 && listOf(
+            smallSource.getRGB(smallSource.width - 1, 0),
+            smallSource.getRGB(0, smallSource.height - 1),
+            smallSource.getRGB(smallSource.width - 1, smallSource.height - 1)
+        ).all { pixel ->
+            val alpha = (pixel ushr 24) and 0xFF
+            val red = (pixel ushr 16) and 0xFF
+            val green = (pixel ushr 8) and 0xFF
+            val blue = pixel and 0xFF
+            alpha > 220 &&
+                abs(red - cornerRed) < 24 &&
+                abs(green - cornerGreen) < 24 &&
+                abs(blue - cornerBlue) < 24
+        }
+        for (y in 0 until 96) {
+            for (x in 0 until 96) {
+                val pixel = smallIcon.getRGB(x, y)
+                val alpha = (pixel ushr 24) and 0xFF
+                val red = (pixel ushr 16) and 0xFF
+                val green = (pixel ushr 8) and 0xFF
+                val blue = pixel and 0xFF
+                val isBackground = cornersShareBackground &&
+                    abs(red - cornerRed) < 24 &&
+                    abs(green - cornerGreen) < 24 &&
+                    abs(blue - cornerBlue) < 24
+                val finalAlpha = if (isBackground) 0 else alpha
+                smallIcon.setRGB(x, y, (finalAlpha shl 24) or 0x00FFFFFF)
+            }
+        }
+        ImageIO.write(smallIcon, "png", foregroundDirectory.resolve("media3_notification_small_icon.png"))
 
         val valuesDirectory = outputRoot.resolve("values").apply { mkdirs() }
         valuesDirectory.resolve("launcher_icon_colors.xml").writeText(
