@@ -169,6 +169,7 @@ class MainActivity : ComponentActivity() {
     var playbackSpeed by mutableFloatStateOf(1f)
         private set
     var pauseOnOutputChange by mutableStateOf(true)
+    var useTrackArtworkInNotification by mutableStateOf(true)
         private set
 
     private val importLauncher = registerForActivityResult(
@@ -338,11 +339,19 @@ class MainActivity : ComponentActivity() {
         val selected = queue.getOrNull(startIndex)
         val index = if (selected == null) 0 else available.indexOfFirst { it.id == selected.id }.coerceAtLeast(0)
         val items = available.map { track ->
+            val artworkData = if (useTrackArtworkInNotification) {
+                repository.artworkFile(track.artworkFileName)
+                    ?.takeIf { it.isFile && it.length() > 0L }
+                    ?.let { file -> runCatching { file.readBytes() }.getOrNull() }
+                    ?: notificationArtworkData
+            } else {
+                notificationArtworkData
+            }
             val metadata = MediaMetadata.Builder()
                 .setTitle(track.title)
                 .setArtist(track.artist)
                 .setAlbumTitle(track.album)
-                .setArtworkData(notificationArtworkData, null)
+                .setArtworkData(artworkData, null)
                 .build()
             MediaItem.Builder()
                 .setMediaId(track.id.toString())
@@ -424,6 +433,12 @@ class MainActivity : ComponentActivity() {
         pauseOnOutputChange = value
         getSharedPreferences(SETTINGS_FILE, MODE_PRIVATE).edit()
             .putBoolean("pause_on_output_change", value).apply()
+    }
+
+    fun updateUseTrackArtworkInNotification(value: Boolean) {
+        useTrackArtworkInNotification = value
+        getSharedPreferences(SETTINGS_FILE, MODE_PRIVATE).edit()
+            .putBoolean("notification_use_track_artwork", value).apply()
     }
 
     fun chooseTrackArtwork(track: Track) {
@@ -515,6 +530,7 @@ class MainActivity : ComponentActivity() {
         accentName = prefs.getString("accent", "yellow") ?: "yellow"
         playbackSpeed = prefs.getFloat("playback_speed", 1f)
         pauseOnOutputChange = prefs.getBoolean("pause_on_output_change", true)
+        useTrackArtworkInNotification = prefs.getBoolean("notification_use_track_artwork", true)
     }
 }
 
@@ -1124,6 +1140,24 @@ private fun SettingsScreen(activity: MainActivity, onShowLicense: () -> Unit) {
                 valueRange = 0.5f..2f,
                 steps = 14
             )
+            Divider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Portada en la notificación", fontWeight = FontWeight.SemiBold)
+                    Text(
+                        if (activity.useTrackArtworkInNotification)
+                            "Muestra la imagen de la canción. Si no tiene, muestra el icono de Monojo Music."
+                        else
+                            "Muestra siempre el icono de Monojo Music.",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+                Switch(
+                    checked = activity.useTrackArtworkInNotification,
+                    onCheckedChange = activity::updateUseTrackArtworkInNotification
+                )
+            }
             Divider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
